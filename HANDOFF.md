@@ -31,3 +31,8 @@ No browser or device testing: layout, framing, diagram label overlap, touch, key
 - No dependencies added. `npm run build` passed (28 static pages, includes type check).
 - Not browser-tested: layouts at 360px and desktop, label overlap, menu fit, keyboard and preselection.
 - Limitations: text is concise and needs editorial/Indonesian review; industry diagrams and plates reuse the matching project's Diagram and Art (no new sector artwork); case-study capability chips are not linked; no per-page metadata; Insights not built.
+
+## Instant CP13–15
+- Added three bilingual field notes and static article routes, editorial journal index, related concept links, homepage teaser and global navigation.
+- Added article metadata, global description, skip link, visible focus styling and scrollable mobile menu.
+- No dependency changes. Browser QA and independent build pending at time of writing.
