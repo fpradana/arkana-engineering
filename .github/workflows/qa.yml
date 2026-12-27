@@ -17,8 +17,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Record runtime dependency audit (non-blocking)
-        run: npm audit --omit=dev --json > dependency-audit.json || true
+      - name: Record runtime dependency audit
+        run: npm audit --omit=dev --json > dependency-audit.json
       - name: Summarize runtime audit findings
         run: |
           node -e 'const a=require("./dependency-audit.json"); if(a.error) {console.error(a.error);process.exit(1)}; console.log(JSON.stringify({counts:a.metadata?.vulnerabilities,findings:Object.entries(a.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,range:v.range,fixAvailable:v.fixAvailable}))},null,2))'
@@ -31,8 +31,8 @@ jobs:
           npm run start > /tmp/arkana-server.log 2>&1 &
           for i in $(seq 1 60); do curl -fsS http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
           node scripts/browser-smoke.mjs
-      - name: WCAG automated audit (report findings)
-        continue-on-error: true
+          node scripts/motion.mjs
+      - name: WCAG automated audit (blocking)
         run: node scripts/accessibility.mjs
       - uses: actions/upload-artifact@v4
         if: always()
