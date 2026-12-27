@@ -7,7 +7,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   build-and-browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -17,6 +17,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Record runtime dependency audit (non-blocking)
+        run: npm audit --omit=dev --json > dependency-audit.json || true
       - name: Install browser test runner without modifying lockfile
         run: |
           npm install --no-save --package-lock=false playwright@1.51.1
@@ -33,4 +35,5 @@ jobs:
           path: |
             qa-artifacts/
             /tmp/arkana-server.log
+            dependency-audit.json
           if-no-files-found: ignore
