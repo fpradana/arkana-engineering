@@ -1,0 +1,37 @@
+name: Import CP12 source
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-cp12.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify and extract exact archive
+        run: |
+          echo '6f0b9868537b85ae760c643670ba06096b3b0d7c0d78be377919ffd89eb14d6c  arkana-cp12.zip' | sha256sum -c -
+          python - <<'PY'
+          import zipfile, pathlib, stat
+          with zipfile.ZipFile('arkana-cp12.zip') as z:
+              for i in z.infolist():
+                  p = pathlib.PurePosixPath(i.filename)
+                  assert p.parts[0] == 'arkana' and '..' not in p.parts and not p.is_absolute()
+                  assert not stat.S_ISLNK(i.external_attr >> 16)
+                  if i.is_dir(): continue
+                  dest = pathlib.Path(*p.parts[1:])
+                  assert dest.parts[0] != '.git'
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  dest.write_bytes(z.read(i))
+          PY
+          test -f package.json
+          test -f package-lock.json
+      - name: Commit imported source
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Import ARKANA CP12 source from verified archive'
+          git push origin HEAD:main
