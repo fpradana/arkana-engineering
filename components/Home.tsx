@@ -29,7 +29,7 @@ export default function Home(){
   const st=ScrollTrigger.create({trigger:hero.current,start:"top top",end:"bottom bottom",onUpdate:q=>go(q.progress)});return()=>st.kill()},[]);
  return <main>
   <section ref={hero} className="hero"><div className="stage" data-act={act}><div className="canvas"><Scene x={x} cine pick={["","girders","","bearings",""][act]}/></div>
-   <h1>{t(["Engineering","Merekayasa"])}<br/>{t(["what comes","masa"])}<br/>{t(["next.","depan."])}</h1>
+   <div className="hero-index" aria-hidden="true"><span>ARK / 01</span><span>{t(["STRUCTURAL SYSTEM","SISTEM STRUKTUR"])}</span><span>0{act+1} / 05</span></div><h1>{t(["Engineering","Merekayasa"])}<br/>{t(["what comes","masa"])}<br/>{t(["next.","depan."])}</h1>
    {acts.map(([h,b],i)=><div key={i} className={"note"+(act===i+1?" on":"")} aria-hidden={act!==i+1}><h2>{t(h)}</h2><p>{t(b)}</p></div>)}
    <label>{t(["Sequence: move to take the structure apart","Sekuens: geser untuk mengurai struktur"])}<input ref={slide} type="range" min="0" max="1" step=".01" defaultValue="0" onChange={e=>go(+e.target.value)}/><small>{t(["Conceptual geometry, not an engineering calculation.","Geometri konseptual, bukan perhitungan teknik."])}</small></label></div></section>
   <section id="system" className="light"><h2>{t(["One system, six disciplines","Satu sistem, enam disiplin"])}</h2><div className="system">
