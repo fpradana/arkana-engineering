@@ -25,13 +25,13 @@ export default function Explorer({slug,kind}:{slug:string,kind:number}){
   <details ref={list} className="index"><summary>{t(["Components","Komponen"])}</summary><ol>{Object.entries(st.parts).map(([k,v])=><li key={k}><button aria-pressed={pick===k} onClick={()=>choose(k)}>{t(v[0])}</button></li>)}</ol></details>
   <div className="info" aria-live="polite">{step>=0&&<><progress max={order.length} value={step+1}/><small>{step+1} / {order.length}</small></>}
    {part?<><h3>{t(part[0])}</h3><p>{t(part[1])}</p></>:<p>{t(["Select a component. Drag sideways to rotate.","Pilih komponen. Geser menyamping untuk memutar."])}</p>}</div>
-  <div className="bar">
+  <div className="bar" role="group" aria-label={t(["Model controls","Kontrol model"])}>
    <button onClick={()=>turn(-.5)} aria-label={t(["Rotate left","Putar kiri"])}>⟲</button><button onClick={()=>turn(.5)} aria-label={t(["Rotate right","Putar kanan"])}>⟳</button>
    <button onClick={()=>scale(1.2)} aria-label={t(["Zoom in","Perbesar"])}>+</button><button onClick={()=>scale(1/1.2)} aria-label={t(["Zoom out","Perkecil"])}>−</button>
    <button aria-pressed={step>=0} onClick={()=>setStep(step<0?0:-1)}>{t(st.trace[0])}</button>
    {st.layers.map((l,j)=><button key={j} aria-pressed={layer===j} onClick={()=>setL(layer===j?-1:j)}>{t(l)}</button>)}
    <button aria-pressed={wire} onClick={()=>setW(!wire)}>{t(["Wireframe","Kerangka"] )}</button>
-   <label>{t(["Explode","Urai"])}<input type="range" min="0" max="1" step=".01" value={n} onChange={e=>{x.current=+e.target.value;setN(x.current)}}/></label>
+   <label><span>{t(["Explode","Urai"])} <output>{Math.round(n*100)}%</output></span><input type="range" min="0" max="1" step=".01" value={n} onChange={e=>{x.current=+e.target.value;setN(x.current)}}/></label>
    <button onClick={reset}>{t(["Reset","Atur ulang"])}</button><button ref={expand} aria-pressed={big} onClick={()=>setBig(!big)}>{big?t(["Close","Tutup"]):t(["Expand","Perbesar layar"])}</button>
   </div></div>;
 }

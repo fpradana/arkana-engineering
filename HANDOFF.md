@@ -55,3 +55,6 @@ Actually inspected CP28 artifact 17995432147: 28 viewport screenshots (8 routes 
 
 ## CP35–37 editorial differentiation
 CP31 verified 32/32 Next server + 32/32 static browser checks, 30 exported routes and Pages deploy success (52159385090, 52159385047). CP34 runs still in progress at start. CP35 differentiates capability network and sector atlas, CP36 numbers manifesto principles and frames HSE walkthrough with accessible stage controls, CP37 links three substantive existing field notes from home with editorial plates. No new factual project claims. Regression and visual review pending.
+
+## CP38–40 navigation and mobile feedback
+CP34 workflows cancelled by newer pushes; CP37 was still running when this batch began. CP38 adds route-aware navigation, menu state, scroll locking and focus return. CP39 exposes explorer explosion percentage and mobile touch affordances. CP40 adds navigation and HSE interaction checks to both hosting modes (expected 36 each). No claim of verified new build or visual score. Last fully verified dual-host release CP31. Avoid further main pushes until current regression completes.
