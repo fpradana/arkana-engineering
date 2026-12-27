@@ -1,0 +1,2 @@
+# CP45.19–21 static deployment correction
+Run 52162232529 failed strict URL validation on out/index.html link[href]=/. Downloaded diagnostic artifact 17997105840 and inspected exported HTML: the unprefixed root is a link rel=preconnect, not navigation or asset loading. Retain strict basePath validation for all other root-relative links and assets. The custom bilingual 404 is retained. Re-run main Pages export and browser tests; deployment is not confirmed until CI succeeds.

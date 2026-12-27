@@ -38,7 +38,9 @@ jobs:
               def handle_starttag(self, tag, attrs):
                   for k,v in attrs:
                       if k not in ('src','href') or not v or not v.startswith('/') or v.startswith('//'): continue
-                      p=unquote(urlsplit(v).path)
+                      # Next.js 16 emits a same-origin connection hint, not a fetched asset.
+                  if tag=='link' and k=='href' and v=='/' and dict(attrs).get('rel')=='preconnect': continue
+                  p=unquote(urlsplit(v).path)
                       assert p==prefix or p.startswith(prefix+'/'), f'Unprefixed URL in {self.page}: {tag}[{k}]={v}'
                       dest=root/p[len(prefix):].lstrip('/')
                       assert dest.is_file() or (dest/'index.html').is_file() or dest.with_suffix('.html').is_file(), f'Missing target in {self.page}: {tag}[{k}]={v}'
