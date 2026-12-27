@@ -1,4 +1,4 @@
-# ARKANA handoff (CP12, current)
+# ARKANA handoff (CP20 release candidate)
 
 ## Present
 - Home with five-act Viaduct sequence, menu, EN/ID switch. Project directory with search, sector filter, index/editorial views.
@@ -36,3 +36,9 @@ No browser or device testing: layout, framing, diagram label overlap, touch, key
 - Added three bilingual field notes and static article routes, editorial journal index, related concept links, homepage teaser and global navigation.
 - Added article metadata, global description, skip link, visible focus styling and scrollable mobile menu.
 - No dependency changes. Browser QA and independent build pending at time of writing.
+
+## Instant CP16–20
+- CP16: active case section, capability cross-links, expanded explorer focus management and translated controls. GitHub Actions build for 14af107 passed (run 52156837745).
+- CP17–18: corporate spacing, mobile menu and hero framing, WebGL error boundary, DPR cap and detail metadata. No runtime dependencies added.
+- CP19: browser smoke suite at 1440px and 360px, route checks, directory search, language persistence, menu dismissal, local inquiry export, project/article routes, page exceptions and screenshots. CI installs pinned Playwright separately from app lockfile.
+- CP20: release candidate only. Latest browser CI and Vercel build must pass before acceptance. Manual visual review, real-device GPU/touch testing, performance measurement, accessibility review and commercial approval remain pending. No 95/100 score claimed. Keep fictional disclosures, noindex and local-only inquiry.
