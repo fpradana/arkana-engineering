@@ -7,7 +7,8 @@ const report=[];
 await mkdir('qa-artifacts',{recursive:true});
 try{
  for(const width of [1440,360]){
-  const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});
+  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
+  const page=await context.newPage();
   for(const route of ['/','/projects','/capabilities','/industries','/about','/hse-quality','/insights','/contact','/projects/meridian-viaduct']){
    const response=await page.goto(base+route,{waitUntil:'domcontentloaded'});
    if(response?.status()!==200)throw Error('Route failed '+route);
@@ -16,9 +17,10 @@ try{
    const result=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();
    report.push({width,route,violations:result.violations.map(v=>({id:v.id,impact:v.impact,description:v.description,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});
   }
-  await page.close();
+  await context.close();
  }
 }finally{await browser.close();await writeFile('qa-artifacts/accessibility.json',JSON.stringify(report,null,2))}
+if(report.length!==18)throw Error('Incomplete accessibility scan: '+report.length);
 const violations=report.reduce((n,r)=>n+r.violations.length,0);
 console.log(JSON.stringify({scans:report.length,violations},null,2));
 if(violations)process.exitCode=1;
