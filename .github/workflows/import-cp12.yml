@@ -1,4 +1,4 @@
-name: Import CP12 source
+name: Import CP12 source (verified retry)
 on:
   push:
     branches: [main]
