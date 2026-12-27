@@ -19,15 +19,21 @@ jobs:
       - run: npm run build
       - name: Record runtime dependency audit (non-blocking)
         run: npm audit --omit=dev --json > dependency-audit.json || true
+      - name: Summarize runtime audit findings
+        run: |
+          node -e 'const a=require("./dependency-audit.json"); if(a.error) {console.error(a.error);process.exit(1)}; console.log(JSON.stringify({counts:a.metadata?.vulnerabilities,findings:Object.entries(a.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,range:v.range,fixAvailable:v.fixAvailable}))},null,2))'
       - name: Install browser test runner without modifying lockfile
         run: |
-          npm install --no-save --package-lock=false playwright@1.51.1
+          npm install --no-save --package-lock=false playwright@1.51.1 @axe-core/playwright@4.10.2
           npx playwright install --with-deps chromium
       - name: Browser smoke tests
         run: |
           npm run start > /tmp/arkana-server.log 2>&1 &
           for i in $(seq 1 60); do curl -fsS http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
           node scripts/browser-smoke.mjs
+      - name: WCAG automated audit (report findings)
+        continue-on-error: true
+        run: node scripts/accessibility.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

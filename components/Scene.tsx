@@ -11,11 +11,12 @@ function Turn({rot,zoom,children}:{rot?:MutableRefObject<number>,zoom?:MutableRe
 }
 export default function Scene(p:{kind?:number,x:MutableRefObject<number>,layer?:number,wire?:boolean,cine?:boolean,pick?:string,onPick?:(s:string)=>void,rot?:MutableRefObject<number>,zoom?:MutableRefObject<number>,tag?:MutableRefObject<HTMLElement|null>}){
  const k=p.kind??0;
- const [el,setEl]=useState<HTMLElement|null>(null),[live,setLive]=useState(true);
+ const [el,setEl]=useState<HTMLElement|null>(null),[live,setLive]=useState(true),[compact,setCompact]=useState(false);
+ useEffect(()=>{const m=matchMedia('(max-width:700px)');const sync=()=>setCompact(m.matches);sync();m.addEventListener('change',sync);return()=>m.removeEventListener('change',sync)},[]);
  useEffect(()=>{if(!el)return;let seen=true;const f=()=>setLive(seen&&!document.hidden);const o=new IntersectionObserver(([e])=>{seen=e.isIntersecting;f()});o.observe(el);document.addEventListener("visibilitychange",f);return()=>{o.disconnect();document.removeEventListener("visibilitychange",f)}},[el]);
- return <SceneBoundary key={k} kind={k}><Canvas frameloop={live?"always":"never"} onCreated={s=>setEl(s.gl.domElement)} shadows dpr={[1,1.25]} camera={{fov:32,position:[14,5,15]}} fallback={<Art kind={k}/>}>
+ return <SceneBoundary key={k} kind={k}><Canvas frameloop={live?"always":"never"} onCreated={s=>setEl(s.gl.domElement)} shadows dpr={[1,compact?1:1.25]} camera={{fov:32,position:[14,5,15]}} fallback={<Art kind={k}/>}>
   <hemisphereLight args={["#dfe8ee","#15181a",.9]}/>
-  <directionalLight position={[7,12,6]} intensity={2.8} color="#fff1dc" castShadow shadow-mapSize={[1024,1024]} shadow-camera-left={-12} shadow-camera-right={12} shadow-camera-top={12} shadow-camera-bottom={-12}/>
+  <directionalLight position={[7,12,6]} intensity={2.8} color="#fff1dc" castShadow shadow-mapSize={compact?[512,512]:[1024,1024]} shadow-camera-left={-12} shadow-camera-right={12} shadow-camera-top={12} shadow-camera-bottom={-12}/>
   <directionalLight position={[-8,3,-9]} intensity={1.6} color="#9fc4ff"/>
   <mesh rotation-x={-Math.PI/2} position-y={k?-2.16:-3.8} receiveShadow><planeGeometry args={[60,60]}/><shadowMaterial opacity={.45}/></mesh>
   <gridHelper args={[60,60,"#3a4046","#24282C"]} position={[0,k?-2.17:-3.81,0]}/>

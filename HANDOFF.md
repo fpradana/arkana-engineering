@@ -58,3 +58,6 @@ CP31 verified 32/32 Next server + 32/32 static browser checks, 30 exported route
 
 ## CP38–40 navigation and mobile feedback
 CP34 workflows cancelled by newer pushes; CP37 was still running when this batch began. CP38 adds route-aware navigation, menu state, scroll locking and focus return. CP39 exposes explorer explosion percentage and mobile touch affordances. CP40 adds navigation and HSE interaction checks to both hosting modes (expected 36 each). No claim of verified new build or visual score. Last fully verified dual-host release CP31. Avoid further main pushes until current regression completes.
+
+## CP41–43 candidate branch (not merged)
+CP40 main regression was still running at branch creation. CP41 exposes exact runtime audit findings in CI logs; no forced dependency upgrade or security clearance. CP42 adds axe WCAG A/AA automated scans across nine routes at two widths, report-only pending remediation. CP43 reduces mobile canvas DPR cap to 1 and shadow maps to 512 while retaining desktop quality and existing offscreen pause. Performance impact not measured. Branch work/cp41-cp43 must pass regression and findings review before merge. No new Pages production deployment from this branch.
