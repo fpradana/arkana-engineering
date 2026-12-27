@@ -1,0 +1,17 @@
+export type T=[string,string];
+// name, sector, challenge, approach, trade-off, typology
+export const projects:{slug:string,name:string,kind:number,sector:T,problem:T,approach:T,trade:T}[]=[
+["meridian-viaduct","Meridian Viaduct",0,["Transport","Transportasi"],["Cross a live corridor with limited disruption.","Melintasi koridor aktif dengan gangguan minimal."],["Repeated modular spans on paired piers, erected in stages.","Bentang modular berulang pada pilar ganda, dipasang bertahap."],["Repetition speeds assembly but limits pier placement.","Pengulangan mempercepat perakitan tetapi membatasi letak pilar."]],
+["cakrawala-hub","Cakrawala Logistics Hub",1,["Industrial","Industri"],["Keep floors open while vehicles circulate.","Menjaga lantai lapang saat kendaraan bergerak."],["Wide-span grid with separated truck and staff routes.","Grid bentang lebar dengan jalur truk dan staf terpisah."],["Longer spans need deeper roof members.","Bentang panjang memerlukan rangka atap lebih tinggi."]],
+["tirta-water","Tirta Water Facility",2,["Water","Air"],["Treat water while units remain maintainable.","Mengolah air dengan unit yang tetap mudah dirawat."],["Sequential zones with access beside every basin.","Zona berurutan dengan akses di tiap kolam."],["Redundancy takes land.","Redundansi membutuhkan lahan."]],
+["vertex-tower","Vertex Commercial Tower",3,["Commercial","Komersial"],["Coordinate structure, lifts and services.","Mengoordinasikan struktur, lift, dan utilitas."],["Central core with stacked service zones.","Inti terpusat dengan zona utilitas bertumpuk."],["A larger core reduces usable floor.","Inti lebih besar mengurangi luas pakai."]],
+["nusa-energy","Nusa Energy Campus",4,["Energy","Energi"],["Integrate utilities around equipment.","Mengintegrasikan utilitas di sekitar peralatan."],["Zoned equipment along a shared service spine.","Peralatan berzona di sepanjang koridor utilitas."],["Separation lengthens cable and pipe runs.","Pemisahan memperpanjang jalur kabel dan pipa."]],
+["samudra-defence","Samudra Coastal Defence",5,["Coastal","Pesisir"],["Reduce exposure without cutting people off from the shore.","Mengurangi paparan tanpa memutus akses ke pantai."],["Layered breakwater, planting and raised promenade.","Pemecah gelombang, vegetasi, dan promenade tinggi berlapis."],["Softer edges need more width and upkeep.","Tepi lunak perlu ruang dan perawatan lebih."]]
+].map(([slug,name,kind,sector,problem,approach,trade])=>({slug,name,kind,sector,problem,approach,trade}) as any);
+export const caps:{name:T,out:T,p:number[]}[]=[
+{name:["Civil and structural","Sipil dan struktur"],out:["Load paths, structural options, design basis.","Jalur beban, opsi struktur, dasar desain."],p:[0,3]},
+{name:["Industrial","Industri"],out:["Layouts, material flow, expansion plan.","Tata letak, alur material, rencana ekspansi."],p:[1,4]},
+{name:["Infrastructure","Infrastruktur"],out:["Alignment studies, staging plans.","Studi trase, rencana tahapan."],p:[0,5]},
+{name:["Mechanical and electrical","Mekanikal dan elektrikal"],out:["Single-line concepts, equipment zoning.","Konsep satu garis, zonasi peralatan."],p:[3,4]},
+{name:["Water and environment","Air dan lingkungan"],out:["Process flow, environmental screening.","Alur proses, penapisan lingkungan."],p:[2,5]},
+{name:["Project management","Manajemen proyek"],out:["Risk register, interface matrix, schedule.","Register risiko, matriks antarmuka, jadwal."],p:[0,1]}];

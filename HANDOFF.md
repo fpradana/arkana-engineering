@@ -1,0 +1,33 @@
+# ARKANA handoff (CP12, current)
+
+## Present
+- Home with five-act Viaduct sequence, menu, EN/ID switch. Project directory with search, sector filter, index/editorial views.
+- Local-only four-stage inquiry with project reference, validation, text export.
+- Six procedural project models (Viaduct.tsx, Model.tsx), one canvas per page; SVG previews and WebGL fallback (Art.tsx).
+- CP07 Explorer.tsx: component index, info panel, toolbar, zoom, rotate, layers, explode, wireframe, trace with progress, expanded mode, keyboard controls, mobile layout. Scene pauses when offscreen or document hidden.
+- CP08 lib/cases.ts: bilingual case studies, different section order and lead styling per project, capabilities, related studies, inquiry CTA.
+- CP09 Diagram.tsx: one annotated interactive schematic plus one staged sequence per project; sticky section links, reading progress, CSS scroll reveals where supported.
+- All projects are fictional concept studies.
+
+## Run and verify
+Node 20+: `npm install`, `npm run dev`, `npm run build`. CI workflow in .github/workflows/qa.yml.
+Verified: `npm run build` passes, including type check. No dependencies added; lockfile and routes unchanged.
+
+## Not verified
+No browser or device testing: layout, framing, diagram label overlap, touch, keyboard, contrast, pause/resume, fallback and frame rate.
+
+## Limitations and unfinished
+- Case-study text is concise (about one or two sentences per topic); needs editorial and Indonesian review.
+- Diagrams are schematic: one drawing per project, not separate drawings for every topic.
+- Expanded mode is a CSS overlay without focus trapping, not the Fullscreen API.
+- Active section is not highlighted in the section links.
+- No zoom gesture by pinch; no surface textures on the five newer models. Insights pages are not built.
+
+## CP10–12
+- New routes: /capabilities, /capabilities/[slug] (6), /industries, /industries/[slug] (6), /about, /hse-quality.
+- lib/corporate.ts: bilingual disciplines, sectors, discipline links. components/Corporate.tsx: all new pages.
+- Capability network and index, six drawings, sector atlas, about framework, HSE workflow (two examples, explicitly not certified).
+- Menu and footer link the seven sections; homepage links to new pages. Contact preselects from ?capability= or ?industry= once on load.
+- No dependencies added. `npm run build` passed (28 static pages, includes type check).
+- Not browser-tested: layouts at 360px and desktop, label overlap, menu fit, keyboard and preselection.
+- Limitations: text is concise and needs editorial/Indonesian review; industry diagrams and plates reuse the matching project's Diagram and Art (no new sector artwork); case-study capability chips are not linked; no per-page metadata; Insights not built.
