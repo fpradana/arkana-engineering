@@ -50,7 +50,7 @@ jobs:
           touch out/.nojekyll
       - name: Browser test exported site at repository subpath
         run: |
-          npm install --no-save --package-lock=false playwright@1.51.1
+          npm install --no-save --package-lock=false playwright@1.66.1
           npx playwright install --with-deps chromium
           mkdir -p /tmp/arkana-pages
           ln -s "$PWD/out" /tmp/arkana-pages/arkana-engineering

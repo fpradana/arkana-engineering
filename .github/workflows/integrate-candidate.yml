@@ -1,58 +1,9 @@
-name: Integrate verified dependency candidate
-on:
-  push:
-    branches: [work/cp45-integration]
+name: Historical integration evidence
+on: workflow_dispatch
 permissions:
   contents: read
 jobs:
-  lock:
-    if: github.ref == 'refs/heads/work/cp45-integration'
+  note:
     runs-on: ubuntu-24.04
-    permissions:
-      contents: write
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: work/cp45-integration
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Generate pinned lockfile and enforce runtime audit
-        run: |
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          npm install --package-lock-only --save-exact next@16.5.3
-          npm ci
-          npm audit --omit=dev --audit-level=low
-      - name: Commit only dependency manifests to candidate branch
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add package.json package-lock.json
-          if ! git diff --cached --quiet; then
-            git commit -m 'Pin audited Next.js 16.5.3 dependency tree'
-            git push origin HEAD:refs/heads/work/cp45-integration
-          fi
-          git rev-parse HEAD
-      - name: Verify committed dependency tree
-        run: npm run build
-      - name: Install isolated browser tooling
-        run: |
-          npm install --no-save --package-lock=false playwright@latest @axe-core/playwright@4.10.2
-          npm ls playwright @axe-core/playwright
-          npm audit --json > tooling-audit.json || true
-          npx playwright install --with-deps chromium
-      - name: Next server regression and accessibility
-        run: |
-          npm run start > /tmp/arkana-integration.log 2>&1 &
-          for i in $(seq 1 60); do curl -fsS http://127.0.0.1:3000/ >/dev/null && break; sleep 1; done
-          node scripts/browser-smoke.mjs
-          node scripts/accessibility.mjs
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: integrated-candidate-evidence
-          path: |
-            package.json
-            package-lock.json
-            tooling-audit.json
-            qa-artifacts/
+      - run: echo 'Integration completed in run 52160945497. No repository writes.'

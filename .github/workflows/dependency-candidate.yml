@@ -25,7 +25,7 @@ jobs:
           GITHUB_PAGES: 'true'
       - name: Test upgraded static export
         run: |
-          npm install --no-save --package-lock=false playwright@1.51.1
+          npm install --no-save --package-lock=false playwright@1.66.1
           npx playwright install --with-deps chromium
           mkdir -p /tmp/arkana-candidate
           ln -s "$PWD/out" /tmp/arkana-candidate/arkana-engineering

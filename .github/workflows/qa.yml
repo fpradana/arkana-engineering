@@ -24,7 +24,7 @@ jobs:
           node -e 'const a=require("./dependency-audit.json"); if(a.error) {console.error(a.error);process.exit(1)}; console.log(JSON.stringify({counts:a.metadata?.vulnerabilities,findings:Object.entries(a.vulnerabilities||{}).map(([name,v])=>({name,severity:v.severity,range:v.range,fixAvailable:v.fixAvailable}))},null,2))'
       - name: Install browser test runner without modifying lockfile
         run: |
-          npm install --no-save --package-lock=false playwright@1.51.1 @axe-core/playwright@4.10.2
+          npm install --no-save --package-lock=false playwright@1.66.1 @axe-core/playwright@4.10.2
           npx playwright install --with-deps chromium
       - name: Browser smoke tests
         run: |

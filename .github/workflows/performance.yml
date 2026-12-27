@@ -18,7 +18,7 @@ jobs:
       - run: npm run build
       - name: Install browser
         run: |
-          npm install --no-save --package-lock=false playwright@1.51.1
+          npm install --no-save --package-lock=false playwright@1.66.1
           npx playwright install --with-deps chromium
       - name: Measure representative routes
         run: |
