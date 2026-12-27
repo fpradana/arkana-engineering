@@ -39,15 +39,24 @@ jobs:
                   for k,v in attrs:
                       if k not in ('src','href') or not v or not v.startswith('/') or v.startswith('//'): continue
                       p=unquote(urlsplit(v).path)
-                      assert p==prefix or p.startswith(prefix+'/'), f'Unprefixed URL: {v}'
+                      assert p==prefix or p.startswith(prefix+'/'), f'Unprefixed URL in {self.page}: {tag}[{k}]={v}'
                       dest=root/p[len(prefix):].lstrip('/')
-                      assert dest.is_file() or (dest/'index.html').is_file() or dest.with_suffix('.html').is_file(), f'Missing target: {v}'
+                      assert dest.is_file() or (dest/'index.html').is_file() or dest.with_suffix('.html').is_file(), f'Missing target in {self.page}: {tag}[{k}]={v}'
           pages=list(root.rglob('index.html'))
-          for page in pages: Check().feed(page.read_text())
+          for page in pages:
+              parser=Check()
+              parser.page=page
+              parser.feed(page.read_text())
           assert len(pages)>=29, len(pages)
           print(f'Validated {len(pages)} exported routes')
           PY
           touch out/.nojekyll
+      - name: Capture exported HTML on validation failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-export-diagnostics
+          path: out/**/*.html
       - name: Browser test exported site at repository subpath
         run: |
           npm install --no-save --package-lock=false playwright@1.66.1
