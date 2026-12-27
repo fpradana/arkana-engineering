@@ -2,8 +2,9 @@
 import dynamic from "next/dynamic";
 import {useEffect,useRef,useState} from "react";
 import {useT} from "./Shell";
+import Art from "./Art";
 import {studies} from "../lib/studies";
-const Scene=dynamic(()=>import("./Scene"),{ssr:false});
+const Scene=dynamic(()=>import("./Scene"),{ssr:false,loading:()=> <div className="scene-fallback" role="status"><small>Loading 3D / Memuat 3D</small></div>});
 export default function Explorer({slug,kind}:{slug:string,kind:number}){
  const t=useT(),st=studies[kind],order=st.trace[1];
  const x=useRef(0),rot=useRef(0),zoom=useRef(1),tag=useRef<HTMLSpanElement>(null),drag=useRef<number|null>(null),list=useRef<HTMLDetailsElement>(null);
@@ -20,7 +21,7 @@ export default function Explorer({slug,kind}:{slug:string,kind:number}){
   <div className="explorer" tabIndex={0} role="group" aria-label={t(["3D model. Arrow keys rotate, plus and minus zoom, zero resets.","Model 3D. Panah memutar, plus dan minus memperbesar, nol mengatur ulang."])}
    onKeyDown={e=>{const a:Record<string,()=>void>={ArrowLeft:()=>turn(-.3),ArrowRight:()=>turn(.3),"+":()=>scale(1.2),"=":()=>scale(1.2),"-":()=>scale(1/1.2),"0":reset};if(a[e.key]){e.preventDefault();a[e.key]()}}}
    onPointerDown={e=>{drag.current=e.clientX}} onPointerUp={stop} onPointerLeave={stop} onPointerCancel={stop} onPointerMove={e=>{if(drag.current!==null){turn((e.clientX-drag.current)*.008);drag.current=e.clientX}}}>
-   <Scene key={slug} kind={kind} x={x} layer={layer} wire={wire} pick={pick} onPick={choose} rot={rot} zoom={zoom} tag={tag}/><span ref={tag} className="tag" hidden>{part&&t(part[0])}</span></div>
+   <div className="explorer-underlay" aria-hidden><Art kind={kind}/></div><Scene key={slug} kind={kind} x={x} layer={layer} wire={wire} pick={pick} onPick={choose} rot={rot} zoom={zoom} tag={tag}/><span ref={tag} className="tag" hidden>{part&&t(part[0])}</span></div>
   <details ref={list} className="index"><summary>{t(["Components","Komponen"])}</summary><ol>{Object.entries(st.parts).map(([k,v])=><li key={k}><button aria-pressed={pick===k} onClick={()=>choose(k)}>{t(v[0])}</button></li>)}</ol></details>
   <div className="info" aria-live="polite">{step>=0&&<><progress max={order.length} value={step+1}/><small>{step+1} / {order.length}</small></>}
    {part?<><h3>{t(part[0])}</h3><p>{t(part[1])}</p></>:<p>{t(["Select a component. Drag sideways to rotate.","Pilih komponen. Geser menyamping untuk memutar."])}</p>}</div>

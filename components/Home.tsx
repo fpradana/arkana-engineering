@@ -15,7 +15,7 @@ const acts:[T,T][]=[
 const nodes=[[50,10],[85,30],[85,72],[50,90],[15,72],[15,30]];
 const related=(a:number,b:number)=>caps[a].p.some(i=>caps[b].p.includes(i));
 const flows=["M20 45h80m-40-30v60M140 45a30 30 0 1 0 60 0a30 30 0 1 0-60 0","M20 45h80l60-30h200M100 45l60 30h200","M20 45h140l40-30 40 30-40 30-40-30M240 45h140M200 75v12H60V50","M20 75h90V55h90V35h90V15h90"];
-const Scene=dynamic(()=>import("./Scene"),{ssr:false});
+const Scene=dynamic(()=>import("./Scene"),{ssr:false,loading:()=> <div className="hero-loading" role="status"><Art kind={0}/><small>ARKANA / 01 — STRUCTURAL SYSTEM</small></div>});
 const stages:[T,T][]=[
  [["Discover","Kenali"],["Survey needs and site limits. Output: design brief. Decide: what must not fail?","Telaah kebutuhan dan batasan tapak. Hasil: brief desain. Putuskan: apa yang tidak boleh gagal?"]],
  [["Design","Rancang"],["Compare options. Output: drawings and interfaces. Decide: which trade-off is acceptable?","Bandingkan opsi. Hasil: gambar dan antarmuka. Putuskan: kompromi mana yang dapat diterima?"]],
