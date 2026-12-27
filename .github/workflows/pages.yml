@@ -52,7 +52,7 @@ jobs:
         with:
           path: out
   deploy:
-    if: github.event.repository.visibility == 'public'
+    if: github.event.repository.private == false
     needs: build
     runs-on: ubuntu-24.04
     environment:
