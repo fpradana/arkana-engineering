@@ -1,0 +1,63 @@
+name: GitHub Pages
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: arkana-pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Static export
+        run: npm run build
+        env:
+          GITHUB_PAGES: 'true'
+      - name: Validate exported routes and local assets
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit, unquote
+          root=Path('out')
+          prefix='/arkana-engineering'
+          for route in ['', 'projects','capabilities','industries','about','hse-quality','insights','contact']:
+              assert (root/route/'index.html').is_file(), route
+          class Check(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  for k,v in attrs:
+                      if k not in ('src','href') or not v or not v.startswith('/') or v.startswith('//'): continue
+                      p=unquote(urlsplit(v).path)
+                      assert p==prefix or p.startswith(prefix+'/'), f'Unprefixed URL: {v}'
+                      dest=root/p[len(prefix):].lstrip('/')
+                      assert dest.is_file() or (dest/'index.html').is_file() or dest.with_suffix('.html').is_file(), f'Missing target: {v}'
+          pages=list(root.rglob('index.html'))
+          for page in pages: Check().feed(page.read_text())
+          assert len(pages)>=29, len(pages)
+          print(f'Validated {len(pages)} exported routes')
+          PY
+          touch out/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+  deploy:
+    if: github.event.repository.visibility == 'public'
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
