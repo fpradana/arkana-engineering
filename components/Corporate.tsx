@@ -12,10 +12,10 @@ const Fields=({f}:{f:Record<string,[string,string]>})=>{const t=useT();return <d
 
 export function CapabilityAtlas(){
  const t=useT(),[on,set]=useState(0),near=links.filter(l=>l[0]===on||l[1]===on),d=D[on];
- return <main className="study corp"><h1>{t(pair("Six disciplines, shared constraints./Enam disiplin, kendala bersama."))}</h1>
+ return <main className="study corp capability-atlas"><small className="chapter-kicker">ARKANA / 01 — {t(pair("DISCIPLINES/DISIPLIN"))}</small><h1>{t(pair("Six disciplines, shared constraints./Enam disiplin, kendala bersama."))}</h1>
   <p>{t(pair("Fictional consultancy concept. Select a node to see what it must agree with its neighbours./Konsep konsultan fiktif. Pilih simpul untuk melihat hal yang harus disepakati dengan disiplin lain."))}</p>
   <div className="net2"><svg viewBox="0 0 400 385" role="group" aria-label={t(pair("Discipline network/Jaringan disiplin"))}>{links.map(([a,b],i)=><line key={i} x1={pos[a][0]} y1={pos[a][1]} x2={pos[b][0]} y2={pos[b][1]} className={a===on||b===on?"on":""}/>)}{pos.map(([x,y],i)=><g key={i} className={i===on?"on":""} role="button" tabIndex={0} aria-label={t(caps[i].name)} aria-pressed={i===on} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();set(i)}}} onClick={()=>set(i)}><circle cx={x} cy={y} r="22"/><text x={x} y={y+5}>0{i+1}</text></g>)}</svg>
-   <div aria-live="polite"><h2>{t(caps[on].name)}</h2><p>{t(d.f.role)}</p><h3>{t(labels.problem)}</h3><p>{t(d.f.problem)}</p><h3>{t(labels.deliver)}</h3><p>{t(caps[on].out)}</p>
+   <div className="discipline-panel" aria-live="polite"><small className="chapter-kicker">0{on+1} / 06</small><h2>{t(caps[on].name)}</h2><p>{t(d.f.role)}</p><h3>{t(labels.problem)}</h3><p>{t(d.f.problem)}</p><h3>{t(labels.deliver)}</h3><p>{t(caps[on].out)}</p>
     <ul>{near.map(([a,b,l])=>{const o=a===on?b:a;return <li key={o}><button onClick={()=>set(o)}>{t(caps[o].name)}</button> {t(l)}</li>})}</ul><Projects kinds={caps[on].p}/><Link className="action" href={"/capabilities/"+d.slug}>{t(pair("Full capability →/Kapabilitas lengkap →"))}</Link></div></div>
   <h2>{t(pair("Index/Indeks"))}</h2><ol className="index2">{D.map((x,i)=><li key={x.slug}><Link href={"/capabilities/"+x.slug}>{t(caps[i].name)}<span>{t(x.f.role)}</span></Link></li>)}</ol></main>;
 }
@@ -34,7 +34,7 @@ export function Capability({slug}:{slug:string}){
   <h2>{t(pair("Project studies/Studi proyek"))}</h2><Projects kinds={caps[i].p}/><Link className="cta" href={"/contact?capability="+slug}>{t(pair("Discuss this discipline →/Diskusikan disiplin ini →"))}</Link></main>;
 }
 export function SectorAtlas(){
- const t=useT();return <main className="study corp"><h1>{t(pair("Sector atlas./Atlas sektor."))}</h1><p>{t(pair("Six operating contexts, explored through fictional studies./Enam konteks operasi, dijelajahi lewat studi fiktif."))}</p>
+ const t=useT();return <main className="study corp sector-atlas"><small className="chapter-kicker">ARKANA / 03 — {t(pair("OPERATING CONTEXTS/KONTEKS OPERASI"))}</small><h1>{t(pair("Sector atlas./Atlas sektor."))}</h1><p>{t(pair("Six operating contexts, explored through fictional studies./Enam konteks operasi, dijelajahi lewat studi fiktif."))}</p>
   <div className="atlas">{sectors.map((s,i)=><Link key={s.slug} href={"/industries/"+s.slug}><Art kind={s.kind}/><small>0{i+1}</small><h2>{t(s.name)}</h2><p>{t(s.f.context)}</p></Link>)}</div></main>;
 }
 export function Sector({slug}:{slug:string}){
@@ -49,7 +49,7 @@ const method=["Discover|Temukan|What must keep working?|Apa yang harus tetap ber
 export function About(){
  const t=useT(),[on,set]=useState(0),m=method[on];
  return <main className="study corp manifesto"><small>ARKANA · {t(pair("Fictional consultancy concept/Konsep konsultan fiktif"))}</small><h1>{t(pair("Engineering is the discipline of making complex systems work together./Rekayasa adalah disiplin membuat sistem kompleks bekerja bersama."))}</h1>
-  <ol className="creed">{principles.map(r=>{const [a,b,c,d]=r.split("|");return <li key={a}><h2>{t([a,b])}</h2><p>{t([c,d])}</p></li>})}</ol>
+  <ol className="creed">{principles.map((r,i)=>{const [a,b,c,d]=r.split("|");return <li key={a}><small className="principle-number">0{i+1} / 06</small><h2>{t([a,b])}</h2><p>{t([c,d])}</p></li>})}</ol>
   <h2>{t(pair("Decision framework/Kerangka keputusan"))}</h2><div className="steps">{method.map((x,i)=><button key={i} aria-pressed={on===i} onClick={()=>set(i)}>{i+1}. {t([x[0],x[1]])}</button>)}</div>
   <div className="gate" aria-live="polite"><p className="big">{t([m[2],m[3]])}</p><p>{t(pair("Inputs/Masukan"))}: {t([m[4],m[5]])}</p><p>→ {t(pair("Gate/Gerbang"))}: {t([m[6],m[7]])}</p></div><Link className="cta" href="/hse-quality">{t(pair("See how risks are followed →/Lihat cara risiko ditindaklanjuti →"))}</Link></main>;
 }
@@ -58,9 +58,9 @@ const stages=["Constraint/Kendala","Assessment/Penilaian","Design response/Respo
 const examples=[["Lifting over a live corridor/Mengangkat di atas koridor aktif","A girder must cross moving traffic./Gelagar harus melintasi lalu lintas berjalan.","Identify drop zone, crane position and closure limits./Tentukan zona jatuh, posisi keran, dan batas penutupan.","Precast spans sized for short night lifts./Bentang pracetak untuk pengangkatan malam singkat.","Walk the sequence with traffic and lifting roles./Telaah urutan bersama peran lalu lintas dan angkat.","Record lift assumptions and hold points./Catat asumsi angkat dan titik tahan.","Pass residual risks to the site team./Teruskan sisa risiko ke tim lapangan."],["Reaching a buried valve/Menjangkau katup tertanam","A valve needs routine isolation./Katup perlu isolasi rutin.","Assess confined space, flooding and lifting./Nilai ruang terbatas, banjir, dan pengangkatan.","Raise the valve into an open gallery./Naikkan katup ke galeri terbuka.","Operator checks reach and clearance./Operator memeriksa jangkauan dan ruang.","Note isolation steps and access limits./Catat langkah isolasi dan batas akses.","Include in the maintenance notes./Masukkan ke panduan perawatan."]].map(e=>e.map(pair));
 export function Hse(){
  const t=useT(),[ex,setEx]=useState(0),[at,set]=useState(0);
- return <main className="study corp"><h1>{t(pair("From constraint to verified response./Dari kendala ke respons terverifikasi."))}</h1><p className="big">{t(pair("A conceptual workflow. It is not a certified safety-management system and claims no compliance or approval./Alur konseptual. Ini bukan sistem manajemen keselamatan tersertifikasi dan tidak mengklaim kepatuhan atau persetujuan."))}</p>
-  <div className="steps">{examples.map((e,i)=><button key={i} aria-pressed={ex===i} onClick={()=>{setEx(i);set(0)}}>{t(e[0])}</button>)}</div>
+ return <main className="study corp hse-page"><small className="chapter-kicker">ARKANA / 05 — {t(pair("RISK AND QUALITY/RISIKO DAN MUTU"))}</small><h1>{t(pair("From constraint to verified response./Dari kendala ke respons terverifikasi."))}</h1><p className="big">{t(pair("A conceptual workflow. It is not a certified safety-management system and claims no compliance or approval./Alur konseptual. Ini bukan sistem manajemen keselamatan tersertifikasi dan tidak mengklaim kepatuhan atau persetujuan."))}</p>
+  <section className="risk-console" aria-label={t(pair("Conceptual risk walkthrough/Simulasi risiko konseptual"))}><small className="chapter-kicker">{t(pair("CASE WALKTHROUGH/SIMULASI KASUS"))} / 0{ex+1}</small><div className="steps">{examples.map((e,i)=><button key={i} aria-pressed={ex===i} onClick={()=>{setEx(i);set(0)}}>{t(e[0])}</button>)}</div>
   <ol className="seq">{stages.map((s,i)=><li key={i} className={i<=at?"done":""}><button aria-current={at===i?"step":undefined} onClick={()=>set(i)}>{i+1}. {t(s)}</button></li>)}</ol>
-  <p className="big gate" aria-live="polite">{t(examples[ex][at+1])}</p><div className="steps"><button disabled={!at} onClick={()=>set(at-1)}>←</button><button disabled={at===5} onClick={()=>set(at+1)}>→</button></div>
+  <p className="big gate" aria-live="polite">{t(examples[ex][at+1])}</p><div className="steps"><button aria-label={t(pair("Previous stage/Tahap sebelumnya"))} disabled={!at} onClick={()=>set(at-1)}>←</button><button aria-label={t(pair("Next stage/Tahap berikutnya"))} disabled={at===5} onClick={()=>set(at+1)}>→</button></div></section>
   <dl className="spec">{topics.map(r=>{const [a,b,c,d]=r.split("|");return <div key={a}><dt>{t([a,b])}</dt><dd>{t([c,d])}</dd></div>})}</dl></main>;
 }
